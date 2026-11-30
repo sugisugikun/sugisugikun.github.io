@@ -7,8 +7,19 @@ const GAMES = [
     desc:"船が壊れた！ 残り60秒で船の中を走り回り、食料と水と相方をかき集めて脱出ポッドへ。そのあとは自動で進む10年の旅を、持ち出したものだけでなんとか生きのびます。",
     spec:[["遊び方","ドット絵のサバイバル"],["遊べる機械","PC・スマホのブラウザ"],["流れ","60秒の脱出 → 10年の旅"]],
     keys:"PC：<kbd>WASD</kbd>か<kbd>矢印キー</kbd>で移動　スマホ：画面左下のスティック",
-    play:"https://sugisugikun.github.io/play/uchunan/",
+    play:"play/uchunan/",
     media:[["img/uchunan-escape.png","脱出の60秒",true],["img/uchunan.png","タイトル画面",true]]
+  },
+  {
+    id:"kaomen", title:"顔面スマホよけ", logo:["顔面","スマホよけ"],
+    genre:"寝転びスマホの回避ゲーム", status:"play", statusText:"ブラウザで遊べます",
+    price:"0円", c:"#f5d531", c2:"#ffe979", f:"#2a2200", l:"#2a2200",
+    cover:"img/kaomen.jpg",
+    desc:"寝転んでスマホを見ていたら、手が滑って顔に落ちてくる。あの「あるある」を一人称で避けるミニゲームです。いつ落ちてくるかわからないスマホを、ギリギリでよける。顔まで何ミリだったかがスコアになります。",
+    spec:[["遊び方","一人称の3D回避ゲーム"],["遊べる機械","スマホ・PCのブラウザ"],["スコア","顔まで◯ミリ（近いほど高得点）"]],
+    keys:"スマホ：画面をタップしてよける　PC：クリックか<kbd>Enter</kbd>",
+    play:"play/kaomen-sumaho-yoke/",
+    media:[["img/kaomen.jpg","落ちてくる前のスマホ"],["img/kaomen-result.jpg","顔まで何ミリだったか"]]
   },
   {
     id:"lasboss", title:"いきなりラスボス！？", logo:["いきなり","ラスボス！？"],
@@ -45,18 +56,8 @@ const GAMES = [
     desc:"8機の戦闘機で、空に浮かぶトンネルを3周。機銃と必殺技とアイテムで撃ち合いながら、1位でゴールを目指すレースです。オンラインで友だちとも飛べるように作っています。",
     spec:[["遊び方","撃ち合いのエアレース"],["人数","8機（CPU・オンライン）"],["遊べる場所","Steam（予定・基本無料）"]],
     media:[["img/skycarnival.jpg","トンネルの中"],["img/skycarnival-poster.jpg","試作のレース"]]
-  },
-  {
-    id:"kaomen", title:"顔面スマホよけ", logo:["顔面","スマホよけ"],
-    genre:"寝転びスマホの回避ゲーム", status:"play", statusText:"ブラウザで遊べます",
-    price:"0円", c:"#f5d531", c2:"#ffe979", f:"#2a2200", l:"#2a2200",
-    cover:"img/kaomen.jpg",
-    desc:"寝転んでスマホを見ていたら、手が滑って顔に落ちてくる。あの「あるある」を一人称で避けるミニゲームです。いつ落ちてくるかわからないスマホを、ギリギリでよける。顔まで何ミリだったかがスコアになります。",
-    spec:[["遊び方","一人称の3D回避ゲーム"],["遊べる機械","スマホ・PCのブラウザ"],["スコア","顔まで◯ミリ（近いほど高得点）"]],
-    keys:"スマホ：画面をタップしてよける　PC：クリックか<kbd>Enter</kbd>",
-    play:"play/kaomen-sumaho-yoke/",
-    media:[["img/kaomen.jpg","落ちてくる前のスマホ"],["img/kaomen-result.jpg","顔まで何ミリだったか"]]
   }
+
 ];
 const NEXT = {id:null, logo:["新作"], price:"－－", c:"#dfe3e8", c2:"#f4f6f8", f:"#8a929b", l:"#b9c0c8"};
 
