@@ -85,9 +85,10 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .stats b{display:block;font:900 clamp(40px,12vw,84px)/1 "Inter";letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .stats span{display:block;margin-top:8px;font:600 11px "Inter";letter-spacing:.14em;color:var(--mid)}
 .big2{overflow:hidden;white-space:nowrap;margin:60px 0 0;padding:10px 0}
-.big2 div{display:inline-block;animation:mq2 18s linear infinite;font:900 clamp(56px,17vw,170px)/1 "Inter";letter-spacing:-.05em;will-change:transform}
+.big2 div{display:inline-block;animation:mq2 30s linear infinite;font:900 clamp(56px,17vw,170px)/1 "Inter";letter-spacing:-.05em;will-change:transform}
 .big2 .o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .big2 .g{color:#c9c9c6}
+.big2 .sp{display:inline-block;width:.6em}
 .list a{opacity:0;transform:translateX(-28px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),color .3s}
 .list.in a{opacity:1;transform:none}
 .list.in a:nth-child(2){transition-delay:.12s}.list.in a:nth-child(3){transition-delay:.24s}.list.in a:nth-child(4){transition-delay:.36s}
@@ -99,7 +100,7 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .foot li{opacity:0;transform:translateY(18px) scale(.9);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
 .foot.in li{opacity:1;transform:none}
 .foot.in li:nth-child(2){transition-delay:.08s}.foot.in li:nth-child(3){transition-delay:.16s}.foot.in li:nth-child(4){transition-delay:.24s}
-.foot .ring{position:absolute;right:-50px;top:-50px;width:170px;height:170px;border:1px solid #333;border-radius:50%;animation:spin 30s linear infinite}
+.foot .ring{position:absolute;right:-50px;top:-60px;width:200px;height:200px;border:1px solid #333;border-radius:50%;animation:spin 30s linear infinite}
 .foot .ring::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--bg)}
 @keyframes mq2{to{transform:translate3d(-50%,0,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -138,7 +139,7 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
   <nav class="list rv" id="diary"></nav>
 </main>
 <footer class="foot rv" id="foot"><span class="ring" aria-hidden="true"></span><div class="in2"><h2><span><i>Follow</i></span><span><i>along.</i></span></h2><ul id="links"></ul><button class="back" id="top">BACK TO TOP <i>↑</i></button><small>© 2026 すぎすぎくん</small></div></footer>
-<script src="data.js?v=4"></script><script src="common.js?v=4"></script>
+<script src="data.js?v=5"></script><script src="common.js?v=5"></script>
 <script>
 const [hero,...rest]=GAMES;
 const st = g => g.status==="play" ? "PLAY NOW" : g.price==="近日" ? "SOON" : "IN DEV";
@@ -163,7 +164,7 @@ const statIO = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting
 }),{threshold:.5});
 statIO.observe($("#stats"));
 // スクロールで横に流れる大きな文字
-const phrase = `<span class="o">MAKING</span> <span>GAMES</span> <span class="g">EVERY</span> <span class="o">DAY</span> <span>—</span> `;
+const phrase = `<span class="o">MAKING</span> <span>GAMES</span> <span class="g">EVERY</span> <span class="o">DAY</span><span class="sp"></span> `;
 $("#big2").innerHTML = phrase.repeat(4);
 const big2=$("#big2"), cards=[...document.querySelectorAll(".grid .card, .feat")];
 $("#top").onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
