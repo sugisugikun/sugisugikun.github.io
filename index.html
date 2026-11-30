@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>すぎすぎくんのゲーム｜SUGISUGI GAMES</title>
+<meta name="description" content="すぎすぎくんが作ったゲームを置いています。ブラウザで遊べるものと、いま作っているもの。">
+<meta property="og:title" content="すぎすぎくんのゲーム｜SUGISUGI GAMES">
+<meta property="og:description" content="すぎすぎくんが作ったゲームを置いています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sugisugikun.com/">
+<meta property="og:image" content="https://sugisugikun.com/img/uchunan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=DotGothic16&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f4f2;--ink:#111;--mid:#8a8a88;--line:#d6d6d3;--sh-bg:#fff;--sh-ink:#111;--sh-accent:#111}
+html{background:var(--bg)}
+body{font-family:"Inter","Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--ink);width:0;z-index:20}
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 20px 14px;background:rgba(244,244,242,.85);backdrop-filter:blur(10px)}
+.nav b{font:900 15px "Inter";letter-spacing:-.02em}
+.nav span{font:600 12px "Inter";color:var(--mid);letter-spacing:.08em}
+.hero{padding:9vh 20px 6vh;max-width:1100px;margin:0 auto}
+.big{font:900 clamp(48px,15vw,150px)/.9 "Inter";letter-spacing:-.06em;overflow:hidden}
+.big span{display:block;overflow:hidden}
+.big span i{display:inline-block;font-style:normal;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.big span:nth-child(2) i{animation-delay:.12s;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+@keyframes up{to{transform:none}}
+.lede{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:28px;opacity:0;animation:fade .8s .5s forwards}
+.lede p{font:500 15px/1.8 "Zen Kaku Gothic New";max-width:22em}
+.lede .scroll{font:600 11px "Inter";letter-spacing:.2em;color:var(--mid);writing-mode:vertical-rl;position:relative;padding-bottom:50px}
+.lede .scroll::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:40px;background:var(--mid);transform-origin:top;animation:line 1.6s ease-in-out infinite}
+@keyframes line{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fade{to{opacity:1}}
+.marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:12px 0;font:800 14px "Inter";letter-spacing:.06em}
+.marq div{display:inline-block;animation:mq 22s linear infinite}
+.marq span{margin:0 22px}
+.marq span::before{content:"●";font-size:8px;vertical-align:middle;margin-right:22px;color:#666}
+@keyframes mq{to{transform:translateX(-50%)}}
+main{max-width:1100px;margin:0 auto;padding:0 20px}
+.label{display:flex;justify-content:space-between;font:600 12px "Inter";letter-spacing:.14em;color:var(--mid);padding:48px 0 14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.card{display:block;width:100%;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.img{position:relative;overflow:hidden;background:#ddd;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.in .img{clip-path:inset(0 0 0 0)}
+.img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transform:scale(1.15);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .img img{transform:scale(1)}
+.card:hover .img img,.card:focus-visible .img img{transform:scale(1.03)}
+.img img.px{image-rendering:pixelated}
+.feat .img img{aspect-ratio:16/9}
+.meta{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:14px 0 6px;opacity:0;transform:translateY(16px);transition:opacity .7s .3s,transform .7s .3s}
+.in .meta{opacity:1;transform:none}
+.meta .n{font:600 12px "Inter";color:var(--mid)}
+.meta h3{font:700 clamp(15px,4.2vw,19px)/1.35 "Zen Kaku Gothic New"}
+.feat .meta h3{font:900 clamp(24px,7vw,44px)/1.2 "Zen Kaku Gothic New";letter-spacing:-.01em}
+.meta .st{font:600 11px "Inter";letter-spacing:.08em;border:1px solid var(--ink);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.meta .st.dev{border-color:var(--line);color:var(--mid)}
+.sub{font:500 13px/1.7 "Zen Kaku Gothic New";color:#555;opacity:0;transition:opacity .7s .45s}
+.in .sub{opacity:1}
+.feat{margin-bottom:28px}
+.feat .sub{font-size:15px;max-width:40em}
+.go{display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:var(--ink);color:var(--bg);text-decoration:none;font:700 15px "Inter";padding:14px 22px;border-radius:40px;overflow:hidden;position:relative}
+.go i{font-style:normal;display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.go:hover i{transform:translateX(6px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+@media (min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid .card:nth-child(2n) .img{transition-delay:.12s}
+.list a{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative;overflow:hidden}
+.list a::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.7,0,.2,1);z-index:-1}
+.list a:hover{color:var(--bg)}
+.list a:hover::before{transform:none}
+.list{position:relative;z-index:0}
+.list b{font:600 12px "Inter";color:var(--mid)}
+.list span{font:700 15px "Zen Kaku Gothic New"}
+.list i{font:normal 600 12px "Inter";color:var(--mid)}
+.list a:hover b,.list a:hover i{color:#aaa}
+.foot{margin-top:60px;background:var(--ink);color:var(--bg);padding:50px 20px max(40px,env(safe-area-inset-bottom))}
+.foot .in2{max-width:1100px;margin:0 auto}
+.foot h2{font:900 clamp(40px,12vw,110px)/.95 "Inter";letter-spacing:-.05em}
+.foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.foot a{display:inline-block;color:var(--bg);text-decoration:none;font:600 14px "Inter";border:1px solid #444;border-radius:30px;padding:10px 18px;transition:background .3s,color .3s}
+.foot a:hover{background:var(--bg);color:var(--ink)}
+.foot small{display:block;margin-top:40px;font:500 12px "Inter";color:#777}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.big span i{transform:none}.lede{opacity:1}.img{clip-path:none}.meta,.sub{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="nav"><b>SUGISUGIKUN</b><span>GAMES — 2026</span></header>
+<section class="hero">
+  <h1 class="big"><span><i>SUGISUGI</i></span><span><i>GAMES</i></span></h1>
+  <div class="lede"><p>すぎすぎくんが作ったゲームを置いています。ブラウザで遊べるものと、いま作っているもの。</p><span class="scroll">SCROLL</span></div>
+</section>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<main>
+  <p class="label"><span>LATEST RELEASE</span><span>01</span></p>
+  <div id="feat"></div>
+  <p class="label"><span>IN DEVELOPMENT</span><span id="devn"></span></p>
+  <div class="grid" id="grid"></div>
+  <p class="label"><span>JOURNAL — 制作日記</span><span>note</span></p>
+  <nav class="list" id="diary"></nav>
+</main>
+<footer class="foot"><div class="in2"><h2>Follow<br>along.</h2><ul id="links"></ul><small>© 2026 すぎすぎくん</small></div></footer>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const [hero,...rest]=GAMES;
+const st = g => g.status==="play" ? "PLAY NOW" : g.price==="近日" ? "SOON" : "IN DEV";
+$("#mq").innerHTML = [...GAMES,...GAMES].map(g=>`<span>${esc(g.title)} — ${st(g)}</span>`).join("");
+$("#feat").innerHTML = `<button class="card feat rv" data-id="${hero.id}"><div class="img"><img src="${coverOf(hero)}" alt="" class="${hero.pixel?"px":""}"></div>
+  <div class="meta"><span class="n">01</span><h3>${esc(hero.title)}</h3><span class="st">${st(hero)}</span></div><p class="sub">${esc(hero.desc)}</p></button>
+  ${hero.play?`<a class="go rv" href="${hero.play}" target="_blank" rel="noopener">Play in browser <i>→</i></a>`:""}`;
+$("#devn").textContent = String(rest.length).padStart(2,"0");
+$("#grid").innerHTML = rest.map((g,i)=>`<button class="card rv" data-id="${g.id}"><div class="img"><img src="${coverOf(g)}" alt="" class="${g.pixel?"px":""}" loading="lazy"></div>
+  <div class="meta"><span class="n">${String(i+2).padStart(2,"0")}</span><h3>${esc(g.logo.join(""))}</h3><span class="st dev">${st(g)}</span></div><p class="sub">${esc(g.genre)}</p></button>`).join("");
+$("#diary").innerHTML = DIARY.map(d=>`<a href="${d.url}" target="_blank" rel="noopener"><b>${d.no}</b><span>${esc(d.title)}</span><i>${d.date} ↗</i></a>`).join("");
+$("#links").innerHTML = LINKS.map(l=>`<li><a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a></li>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.2});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+document.body.addEventListener("click",e=>{ const b=e.target.closest(".card"); if(b) openSheet(b.dataset.id); });
+addEventListener("scroll",()=>{ const h=document.documentElement; $("#bar").style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"; },{passive:true});
+</script>
+</body>
+</html>
