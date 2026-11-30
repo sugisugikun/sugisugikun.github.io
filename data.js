@@ -11,6 +11,15 @@ const GAMES = [
     media:[["img/uchunan-escape.png","脱出の60秒",true],["img/uchunan.png","タイトル画面",true]]
   },
   {
+    id:"lasboss", title:"いきなりラスボス！？", logo:["いきなり","ラスボス！？"],
+    genre:"3Dボスバトルアクション", status:"dev", statusText:"開発中・Steamで発売予定",
+    price:"Steam", c:"#1a1030", c2:"#3a1f5c", f:"#ffffff", l:"#ff3b3b",
+    cover:"img/lasboss.jpg",
+    desc:"起動した瞬間から最終決戦。玉座に座る全高70mの魔王に、剣・機関銃・魔導書のどれか1つで挑む3Dボスバトルアクション。巨大な手を地面で殴り、手に乗って眼を斬り、胸の魔核を砕け。",
+    spec:[["遊び方","3Dボスバトルアクション"],["1回の挑戦","3〜5分"],["遊べる場所","Steam（予定）"]],
+    media:[["img/lasboss.jpg","手に乗って魔王の眼の高さへ"],["img/lasboss-boss.jpg","玉座の魔王"],["img/lasboss-phase2.jpg","最終決戦の祭壇"]]
+  },
+  {
     id:"hoshimeguri", title:"うちゅなん 星めぐり", logo:["星めぐり"],
     genre:"操縦席から見るシューティング", status:"dev", statusText:"開発中・近日公開",
     price:"近日", c:"#231d63", c2:"#3b33a0", f:"#ffffff", l:"#8fd3ff",
@@ -64,8 +73,8 @@ const LINKS = [
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const YEAR = {uchunan:"2026.10", hoshimeguri:"近日", kamisama:"未定", skycarnival:"未定", kaomen:"未定"};
-const KIND = {uchunan:"ブラウザ", hoshimeguri:"ブラウザ", kamisama:"Steam", skycarnival:"Steam", kaomen:"ブラウザ"};
+const YEAR = {lasboss:"未定", uchunan:"2026.10", hoshimeguri:"近日", kamisama:"未定", skycarnival:"未定", kaomen:"未定"};
+const KIND = {lasboss:"Steam", uchunan:"ブラウザ", hoshimeguri:"ブラウザ", kamisama:"Steam", skycarnival:"Steam", kaomen:"ブラウザ"};
 const FACE_SVG = `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="80" fill="#f5d531"/><g transform="translate(20 4)"><ellipse cx="30" cy="50" rx="22" ry="17" fill="#ffe2bf" stroke="#2a2200" stroke-width="2.5"/><circle cx="22" cy="48" r="2.4" fill="#2a2200"/><circle cx="38" cy="48" r="2.4" fill="#2a2200"/><path d="M25 57q5 4 10 0" stroke="#2a2200" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="rotate(-14 30 14)"><rect x="16" y="2" width="28" height="21" rx="3" fill="#2a2200"/><rect x="19" y="5" width="22" height="15" rx="1.5" fill="#7fd0ff"/></g><path d="M10 30l-6 3M50 30l6 3M30 28v6" stroke="#2a2200" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
 const FACE_URL = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FACE_SVG);
 const coverOf = g => g.cover || FACE_URL;
