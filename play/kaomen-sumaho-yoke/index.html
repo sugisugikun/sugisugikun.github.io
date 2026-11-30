@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d1a24" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="寝転んでスマホを見ていたら顔に落ちてきた！ギリギリで避けて「顔まで◯ミリ」を競うミニゲーム" />
+    <title>顔面スマホよけ</title>
+    <script type="module" crossorigin src="./assets/index-XB77UZHG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-_Lid_1tl.css">
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+
+    <div id="dark" class="fx"></div>
+    <div id="lidTop" class="lid fx"></div>
+    <div id="lidBot" class="lid fx"></div>
+
+    <div id="hud" class="hidden">
+      <div id="hudRound"></div>
+      <div id="hudScore"></div>
+    </div>
+    <button id="btnPause" class="pauseBtn hidden" type="button"><span class="pauseIcon" aria-hidden="true"></span></button>
+    <div id="hint" class="hidden" data-i18n="hint"></div>
+    <div id="dodgeText" class="hidden"></div>
+    <div id="roundText" class="hidden"></div>
+
+    <div id="hitFx" class="hidden">
+      <div class="mark"></div>
+      <div class="gon" data-i18n="gon"></div>
+      <div class="orbit">
+        <span>★</span><span>🐤</span><span>★</span><span>🐤</span><span>★</span>
+      </div>
+      <div class="falseLabel hidden" data-i18n="falseLabel"></div>
+    </div>
+
+    <section id="title" class="screen">
+      <div class="panel">
+        <div class="logoSub" data-i18n="logoSub"></div>
+        <h1 class="logo" data-i18n="logo"></h1>
+        <p class="lead" data-i18n="lead"></p>
+        <p id="bestLine" class="best"></p>
+        <button id="btnMain" class="btn primary" data-i18n="btnMain"></button>
+        <button id="btnRush" class="btn"><span data-i18n="rushLabel"></span><small id="rushNote"></small></button>
+        <button id="btnLog" class="btn small"></button>
+        <div class="row">
+          <button id="btnHow" class="btn small" data-i18n="btnHow"></button>
+          <button id="btnMute" class="btn small"></button>
+        </div>
+        <label class="langRow"><span aria-hidden="true">🌐</span><select id="langSel" class="langSel"></select></label>
+      </div>
+    </section>
+
+    <section id="how" class="screen hidden">
+      <div class="panel">
+        <h2 data-i18n="howTitle"></h2>
+        <ol class="howList" data-i18n-list="howList"></ol>
+        <button id="btnHowBack" class="btn primary" data-i18n="btnOk"></button>
+      </div>
+    </section>
+
+    <section id="log" class="screen hidden">
+      <div class="panel logPanel">
+        <h2 data-i18n="logLabel"></h2>
+        <div id="logBody" class="logBody"></div>
+        <button id="btnLogBack" class="btn primary" data-i18n="btnBack"></button>
+      </div>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <div class="panel">
+        <div id="resHead" class="resHead"></div>
+        <div id="resBig" class="resBig"></div>
+        <canvas id="resSide" class="resSide"></canvas>
+        <div id="resSideNote" class="resSideNote hidden"></div>
+        <div id="resComment" class="resComment"></div>
+        <div id="resBest" class="resBest"></div>
+        <div id="resUnlock" class="resUnlock hidden" data-i18n="resUnlock"></div>
+        <button id="btnContinue" class="btn gold hidden" data-i18n="btnContinue"></button>
+        <button id="btnRetry" class="btn primary" data-i18n="btnRetry"></button>
+        <div class="row">
+          <button id="btnShare" class="btn small" data-i18n="btnShare"></button>
+          <button id="btnTitle" class="btn small" data-i18n="btnTitle"></button>
+        </div>
+        <div id="shareNote" class="shareNote"></div>
+      </div>
+    </section>
+
+    <section id="pause" class="screen hidden">
+      <div class="panel">
+        <h2 data-i18n="pauseTitle"></h2>
+        <p id="pauseNote" class="pauseNote hidden" data-i18n="pauseNote"></p>
+        <button id="btnResume" class="btn primary" data-i18n="btnResume"></button>
+        <div class="row">
+          <button id="btnRestart" class="btn small" data-i18n="btnRestart"></button>
+          <button id="btnPauseTitle" class="btn small" data-i18n="btnTitle"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adOverlay" class="screen hidden">
+      <div class="panel ad">
+        <div class="adLabel" data-i18n="adLabel"></div>
+        <div id="adCount" class="adCount"></div>
+        <div class="adNote" data-i18n="adNote"></div>
+      </div>
+    </section>
+
+  </body>
+</html>

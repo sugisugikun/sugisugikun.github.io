@@ -12,7 +12,7 @@ const css = `
 #sh h2{flex:1;font:400 clamp(20px,5.6vw,26px)/1.25 "Dela Gothic One"}
 #sh .g{display:block;font:13px "DotGothic16";color:var(--sh-accent,#e0452e)}
 #sh .x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(127,127,127,.18);color:inherit;font:900 18px sans-serif;cursor:pointer}
-#sh .hero{margin-top:12px;border-radius:10px;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+#sh .hero{padding:0;max-width:none;margin:12px 0 0;border-radius:10px;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
 #sh .px{image-rendering:pixelated}
 #sh p.d{font-size:15px;line-height:1.85;margin-top:12px}
 #sh dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(127,127,127,.4)}
