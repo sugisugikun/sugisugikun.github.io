@@ -66,7 +66,7 @@ const DIARY = [
 ];
 const LINKS = [
   {label:"note", url:"https://note.com/sugisugikun", main:true},
-  {label:"X", url:"https://x.com/shigoto_ai_lab_"},
+  {label:"X", url:"https://x.com/sugisugikun_"},
   {label:"Threads", url:"https://www.threads.com/@sugisugikun_"},
   {label:"itch.io", url:"https://sugisugikun.itch.io/"}
 ];
