@@ -22,6 +22,17 @@ const GAMES = [
     media:[["img/kaomen.jpg","落ちてくる前のスマホ"],["img/kaomen-result.jpg","顔まで何ミリだったか"]]
   },
   {
+    id:"jimoto", title:"地元ガチャ", logo:["地元","ガチャ"],
+    genre:"市区町村ガチャ", status:"play", statusText:"ブラウザで遊べます",
+    price:"0円", c:"#141a3c", c2:"#26306a", f:"#ffffff", l:"#e2b85a",
+    cover:"img/jimoto-10ren.jpg",
+    desc:"日本全国1,741の市区町村から、無料で何回でもガチャを引けます。人口が少ない街ほどレア。自分の地元が出るまで何連かかったかを記録して、引いた街で日本地図を塗りつぶしていきます。登録はいりません。",
+    spec:[["遊び方","市区町村を集めるガチャ"],["遊べる機械","スマホ・PCのブラウザ"],["集めるもの","全国1,741市区町村のカード"]],
+    keys:"「1連」か「10連」を押して引く",
+    play:"https://jimoto-gacha.sugisugikun.com/",
+    media:[["img/jimoto-10ren.jpg","10連ガチャの結果"],["img/jimoto-home.jpg","地元が出たとき"],["img/jimoto-map.jpg","塗りつぶした日本地図"]]
+  },
+  {
     id:"lasboss", title:"いきなりラスボス！？", logo:["いきなり","ラスボス！？"],
     genre:"3Dボスバトルアクション", status:"dev", statusText:"開発中・Steamで発売予定",
     price:"Steam", c:"#1a1030", c2:"#3a1f5c", f:"#ffffff", l:"#ff3b3b",
@@ -75,8 +86,8 @@ const LINKS = [
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const YEAR = {lasboss:"未定", uchunan:"2026.10", hoshimeguri:"近日", kamisama:"未定", skycarnival:"未定", kaomen:"未定"};
-const KIND = {lasboss:"Steam", uchunan:"ブラウザ", hoshimeguri:"ブラウザ", kamisama:"Steam", skycarnival:"Steam", kaomen:"ブラウザ"};
+const YEAR = {lasboss:"未定", uchunan:"2026.10", hoshimeguri:"近日", kamisama:"未定", skycarnival:"未定", kaomen:"未定", jimoto:"2026.11"};
+const KIND = {lasboss:"Steam", uchunan:"ブラウザ", hoshimeguri:"ブラウザ", kamisama:"Steam", skycarnival:"Steam", kaomen:"ブラウザ", jimoto:"ブラウザ"};
 const FACE_SVG = `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="80" fill="#f5d531"/><g transform="translate(20 4)"><ellipse cx="30" cy="50" rx="22" ry="17" fill="#ffe2bf" stroke="#2a2200" stroke-width="2.5"/><circle cx="22" cy="48" r="2.4" fill="#2a2200"/><circle cx="38" cy="48" r="2.4" fill="#2a2200"/><path d="M25 57q5 4 10 0" stroke="#2a2200" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="rotate(-14 30 14)"><rect x="16" y="2" width="28" height="21" rx="3" fill="#2a2200"/><rect x="19" y="5" width="22" height="15" rx="1.5" fill="#7fd0ff"/></g><path d="M10 30l-6 3M50 30l6 3M30 28v6" stroke="#2a2200" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
 const FACE_URL = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FACE_SVG);
 const coverOf = g => g.cover || FACE_URL;
