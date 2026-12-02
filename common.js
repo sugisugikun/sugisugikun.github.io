@@ -19,8 +19,9 @@ const css = `
 #sh dt{opacity:.65;font-weight:700}
 #sh .keys{font-size:13.5px;background:rgba(127,127,127,.12);padding:10px 12px;border-radius:6px;line-height:1.8;margin-top:12px}
 #sh kbd{font:12px "DotGothic16";background:#fff;color:#222;border:1px solid #aaa;border-bottom-width:3px;border-radius:4px;padding:0 5px}
-#sh .shots{display:flex;gap:8px;overflow-x:auto;margin-top:12px}
-#sh .shots img{flex:0 0 46%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
+#sh .shots{display:flex;gap:8px;overflow-x:auto;margin-top:12px;max-width:100%}
+#sh .shots img{flex:0 0 46%;width:46%;min-width:0;max-width:46%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
+#sh img{max-width:100%}
 #sh .go{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:10px;background:var(--sh-accent,#e0452e);color:#fff;font:400 18px "Dela Gothic One";text-decoration:none}
 #sh .go.off{background:rgba(127,127,127,.2);color:inherit;font:700 15px "Zen Kaku Gothic New"}
 `;
