@@ -113,6 +113,9 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .foot .back{margin-top:30px;display:inline-flex;align-items:center;gap:10px;background:none;border:0;color:#999;font:600 12px "Inter";letter-spacing:.14em;cursor:pointer}
 .foot .back i{display:inline-block;font-style:normal;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
+.about p{font:500 15px/1.95 "Zen Kaku Gothic New";max-width:46em}
+.about p+p{margin-top:12px}
+.guide span{font-size:14px!important}
 .foot{margin-top:60px;background:var(--ink);color:var(--bg);padding:50px 20px max(40px,env(safe-area-inset-bottom))}
 .foot .in2{max-width:1100px;margin:0 auto}
 .foot h2{font:900 clamp(40px,12vw,110px)/.95 "Inter";letter-spacing:-.05em}
@@ -145,9 +148,21 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
   <div class="big2" aria-hidden="true"><div id="big2"></div></div>
   <p class="label"><span>JOURNAL — 制作日記</span><span>note</span></p>
   <nav class="list rv" id="diary"></nav>
+  <p class="label"><span>GAME GUIDE — ゲーム紹介</span><span>03</span></p>
+  <nav class="list guide rv">
+    <a href="games/uchunan.html"><b>01</b><span>宇宙でなんとか生きてます。（うちゅなん）— 60秒の脱出と10年の旅</span><i>読む →</i></a>
+    <a href="games/kaomen.html"><b>02</b><span>顔面スマホよけ — 顔に落ちるスマホをギリギリでよける</span><i>読む →</i></a>
+    <a href="games/jimoto.html"><b>03</b><span>地元ガチャ — 全国1,741市区町村のガチャ</span><i>読む →</i></a>
+  </nav>
+  <p class="label"><span>ABOUT — このサイトについて</span><span>sugisugikun</span></p>
+  <section class="about">
+    <p>SUGISUGI GAMES（すぎすぎゲーム）は、工場で働きながらゲームを作っている「すぎすぎくん」の個人サイトです。AI（Claude Code）と一緒に、ひとりでゲームを作っています。ここでは、完成してブラウザで遊べるゲームと、いま作っている途中のゲームを紹介しています。</p>
+    <p>いまブラウザで無料で遊べるのは3本です。ドット絵の宇宙サバイバル「宇宙でなんとか生きてます。」は、60秒で物資と相方をかき集めて脱出し、10年の旅を生きのびるゲーム。「顔面スマホよけ」は、寝転んでいるときに顔へ落ちてくるスマホをギリギリでよけて「顔まで何ミリ」を競うミニゲーム。「地元ガチャ」は、日本全国1,741の市区町村からガチャを引いて、日本地図を塗りつぶしていくWebサービスです。どれも登録なしで、スマホでもPCでも遊べます。</p>
+    <p>開発中のゲームには、Steamでの発売を目指している3Dボスバトル「いきなりラスボス！？」、ロープ一本で高さ600mの神殿を目指す登山アクション「カミサマのいるところ」、8機の戦闘機で撃ち合いながら飛ぶエアレース「スカイカーニバル」、うちゅなんの2人が戦闘機で星をめぐるシューティング「うちゅなん 星めぐり」があります。作っている様子は note の制作日記に書いています。</p>
+  </section>
 </main>
 <footer class="foot rv" id="foot"><span class="ring" aria-hidden="true"></span><div class="in2"><h2><span><i>Follow</i></span><span><i>along.</i></span></h2><ul id="links"></ul><button class="back" id="top">BACK TO TOP <i>↑</i></button><small>© 2026 SUGISUGI GAMES／すぎすぎくん　<a href="privacy.html" style="border:0;padding:0;font:inherit;color:#999;text-decoration:underline">プライバシーポリシー</a></small></div></footer>
-<script src="data.js?v=8"></script><script src="common.js?v=8"></script>
+<script src="data.js?v=9"></script><script src="common.js?v=9"></script>
 <script>
 const [hero,...rest]=GAMES;
 const st = g => g.status==="play" ? "PLAY NOW" : g.price==="近日" ? "SOON" : "IN DEV";

@@ -23,6 +23,7 @@ const css = `
 #sh .shots img{flex:0 0 46%;width:46%;min-width:0;max-width:46%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
 #sh img{max-width:100%}
 #sh .go{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:10px;background:var(--sh-accent,#e0452e);color:#fff;font:400 18px "Dela Gothic One";text-decoration:none}
+#sh .more{display:block;text-align:center;margin-top:16px;padding:13px;border-radius:10px;border:1px solid currentColor;color:inherit;font:700 15px "Zen Kaku Gothic New";text-decoration:none}
 #sh .go.off{background:rgba(127,127,127,.2);color:inherit;font:700 15px "Zen Kaku Gothic New"}
 `;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -37,6 +38,7 @@ window.openSheet = function(id, push=true){
     <dl>${g.spec.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join("")}<dt>状態</dt><dd>${esc(g.statusText)}</dd></dl>
     ${g.keys?`<p class="keys">${g.keys}</p>`:""}
     ${g.media.length>1?`<div class="shots">${g.media.map(m=>`<img src="${m[0]}" alt="${esc(m[1])}" class="${m[2]?"px":""}" loading="lazy">`).join("")}</div>`:""}
+    ${g.page?`<a class="more" href="${g.page}">遊び方・くわしい紹介を読む →</a>`:""}
     ${g.play?`<a class="go" href="${g.play}" target="_blank" rel="noopener">▶ いますぐ遊ぶ</a>`:`<span class="go off">${esc(g.statusText)}</span>`}`;
   sh.hidden=false; scrim.hidden=false; sh.scrollTop=0;
   sh.querySelector(".x").onclick=()=>closeSheet(); sh.querySelector(".x").focus();

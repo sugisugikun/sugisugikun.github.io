@@ -1,6 +1,6 @@
 const GAMES = [
   {
-    id:"uchunan", title:"宇宙でなんとか生きてます。", logo:["うちゅなん"], nick:"うちゅなん",
+    id:"uchunan", page:"games/uchunan.html", title:"宇宙でなんとか生きてます。", logo:["うちゅなん"], nick:"うちゅなん",
     genre:"ドット絵のサバイバル", status:"play", statusText:"ブラウザで遊べます",
     price:"0円", c:"#17113d", c2:"#2b2370", f:"#ffffff", l:"#ffcf5a",
     cover:"img/uchunan.png", pixel:true,
@@ -11,7 +11,7 @@ const GAMES = [
     media:[["img/uchunan-escape.png","脱出の60秒",true],["img/uchunan.png","タイトル画面",true]]
   },
   {
-    id:"kaomen", title:"顔面スマホよけ", logo:["顔面","スマホよけ"],
+    id:"kaomen", page:"games/kaomen.html", title:"顔面スマホよけ", logo:["顔面","スマホよけ"],
     genre:"寝転びスマホの回避ゲーム", status:"play", statusText:"ブラウザで遊べます",
     price:"0円", c:"#f5d531", c2:"#ffe979", f:"#2a2200", l:"#2a2200",
     cover:"img/kaomen.jpg",
@@ -22,7 +22,7 @@ const GAMES = [
     media:[["img/kaomen.jpg","落ちてくる前のスマホ"],["img/kaomen-result.jpg","顔まで何ミリだったか"]]
   },
   {
-    id:"jimoto", title:"地元ガチャ", logo:["地元","ガチャ"],
+    id:"jimoto", page:"games/jimoto.html", title:"地元ガチャ", logo:["地元","ガチャ"],
     genre:"市区町村ガチャ", status:"play", statusText:"ブラウザで遊べます",
     price:"0円", c:"#141a3c", c2:"#26306a", f:"#ffffff", l:"#e2b85a",
     cover:"img/jimoto-10ren.jpg",
